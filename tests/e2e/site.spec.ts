@@ -1,14 +1,21 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-test("core pages render and the theme toggle works", async ({ page }) => {
+test("navigation and native controls follow the selected theme @responsive", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   await expect(page.locator("h1")).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-  const initialTheme = await page.locator("html").getAttribute("data-color-mode");
-  await page.getByRole("button", { name: "Toggle color mode" }).click();
-  await expect(page.locator("html")).not.toHaveAttribute("data-color-mode", initialTheme ?? "");
+  const root = page.locator("html");
+  const toggle = page.getByRole("button", { name: "Toggle color mode" });
+  await expect(root).toHaveCSS("color-scheme", "light");
+  await toggle.click();
+  await expect(root).toHaveCSS("color-scheme", "dark");
+  await page.locator(".nav-links").getByRole("link", { name: "Search" }).click();
+  await expect(page.getByRole("searchbox")).toHaveCSS("color-scheme", "dark");
+  await toggle.click();
+  await expect(root).toHaveCSS("color-scheme", "light");
 });
 
 test("internal navigation links resolve", async ({ page }) => {

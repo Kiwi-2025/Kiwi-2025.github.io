@@ -2,7 +2,7 @@
 title:  Duality in Convex Optimization
 date: 2026-10-29 16:45:05
 categories:
-- Notes
+- 数学
 tags:
 - Convex Optimization
 - Mathematics

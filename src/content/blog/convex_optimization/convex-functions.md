@@ -2,7 +2,7 @@
 title:  Convex Functions
 date: 2026-10-09 16:45:05
 categories:
-- Notes
+- 数学
 tags:
 - Convex Optimization
 - Mathematics

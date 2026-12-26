@@ -1,7 +1,7 @@
 ---
 title: Milestone
 date: 2025-01-30 23:46:00
-description: Kiwi's Blog 从 Hexo 到 Astro 与移动端写作流程的建站里程碑。
+description: 记录 Kiwi's Blog 的建站历程、写作工具与阅读体验更新。
 categories: []
 tags: []
 milestones:
@@ -15,4 +15,6 @@ milestones:
     text: 网站在部署过程中遇到了 Jekyll 构建失败的问题，在 Cline 的帮助下成功解决
   - date: 2026-07-29
     text: 在 Claude Code 的帮助下修复了 description 为空导致部署失败的问题，并移除了会导致构建崩溃的 canonicalUrl 字段
+  - date: 2026-12-26
+    text: 将 Notes 拆分为 Optics 和数学两个分类，调整暗色主题的滚动条配色，优化移动端导航和长文目录。
 ---

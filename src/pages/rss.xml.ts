@@ -15,7 +15,7 @@ export async function GET(context: { site?: URL }) {
       description: post.data.description,
       pubDate: post.data.date,
       link: `/blog/${slugFromId(post.id)}/`,
-      categories: [...post.data.categories, ...post.data.tags]
+      categories: [...new Set([...post.data.categories, ...post.data.tags])]
     }))
   });
 }

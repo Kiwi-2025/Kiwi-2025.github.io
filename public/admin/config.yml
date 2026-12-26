@@ -38,10 +38,9 @@ collections:
         widget: select
         multiple: true
         options:
-          - Notes
+          - Optics
           - 生活
           - 机器人学
-          - 光学
           - 软件开发
           - 工程笔记
           - 数学

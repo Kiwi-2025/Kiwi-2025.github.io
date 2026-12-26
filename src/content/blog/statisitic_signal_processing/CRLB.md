@@ -2,7 +2,7 @@
 title:  Statistic Signal Processing Note-2
 date: 2026-08-07 11:46:05
 categories:
-- Notes
+- 数学
 tags:
 - Statistic
 - Mathematics

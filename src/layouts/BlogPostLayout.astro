@@ -15,6 +15,7 @@ interface Props {
 }
 
 const { post, newer, older, relatedPosts = [] } = Astro.props;
+const visibleTags = post.data.tags.filter((tag) => !post.data.categories.includes(tag));
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
 const description = post.data.description?.trim() ? post.data.description : "Too Lazy to leave a description";
@@ -34,7 +35,7 @@ const jsonLd = {
     url: site.github
   },
   mainEntityOfPage: articleUrl,
-  keywords: [...post.data.categories, ...post.data.tags].join(", ")
+  keywords: [...post.data.categories, ...visibleTags].join(", ")
 };
 ---
 
@@ -89,7 +90,7 @@ const jsonLd = {
           {post.data.categories.map((category) => (
             <a href={`/categories/${routePart(category)}/`}>{category}</a>
           ))}
-          {post.data.tags.map((tag) => (
+          {visibleTags.map((tag) => (
             <a href={`/tags/${routePart(tag)}/`}>#{tag}</a>
           ))}
         </div>
@@ -159,6 +160,8 @@ const jsonLd = {
       article?.querySelectorAll<HTMLElement>("h2[id], h3[id]") ?? []
     );
     const tocLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>(".toc-link"));
+    const outline = document.querySelector<HTMLElement>(".article-toc--desktop");
+    let currentId = "";
     let updateRequested = false;
 
     const updateReadingState = () => {
@@ -186,6 +189,8 @@ const jsonLd = {
         activeHeading = heading;
       }
 
+      if (activeHeading.id === currentId) return;
+      currentId = activeHeading.id;
       for (const link of tocLinks) {
         const isActive = link.getAttribute("href") === `#${activeHeading.id}`;
         link.classList.toggle("is-active", isActive);
@@ -193,6 +198,17 @@ const jsonLd = {
           link.setAttribute("aria-current", "location");
         } else {
           link.removeAttribute("aria-current");
+        }
+      }
+
+      // Only scroll the outline, never the article. Leave manual scrolling alone
+      // until the active section changes again.
+      const activeLink = outline?.querySelector<HTMLElement>(".is-active");
+      if (outline && activeLink && outline.clientHeight > 0 && !outline.matches(":hover")) {
+        const bounds = outline.getBoundingClientRect();
+        const row = activeLink.getBoundingClientRect();
+        if (row.top < bounds.top || row.bottom > bounds.bottom) {
+          outline.scrollTop += row.top - bounds.top - (bounds.height - row.height) / 2;
         }
       }
     };
@@ -204,7 +220,10 @@ const jsonLd = {
     };
 
     window.addEventListener("scroll", requestReadingStateUpdate, { passive: true });
-    window.addEventListener("resize", requestReadingStateUpdate);
+    window.addEventListener("resize", () => {
+      currentId = "";
+      requestReadingStateUpdate();
+    });
     requestReadingStateUpdate();
   </script>
 </BaseLayout>

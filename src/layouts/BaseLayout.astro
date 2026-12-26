@@ -35,8 +35,7 @@ const year = new Date().getFullYear();
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />
-    <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f8fafc" />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" type="application/rss+xml" title={`${site.title} RSS`} href="/rss.xml" />
@@ -52,9 +51,37 @@ const year = new Date().getFullYear();
     <title>{pageTitle}</title>
     {safeJsonLd && <script is:inline type="application/ld+json" set:html={safeJsonLd} />}
     <script is:inline>
-      const savedTheme = localStorage.getItem("theme");
-      const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.dataset.colorMode = savedTheme ?? (prefersDark ? "dark" : "light");
+      (() => {
+        const system = window.matchMedia("(prefers-color-scheme: dark)");
+        const themeColor = document.querySelector('meta[name="theme-color"]');
+        let preference;
+        try {
+          const saved = localStorage.getItem("theme");
+          if (saved === "dark" || saved === "light") preference = saved;
+        } catch {
+          // Storage may be disabled. Theme switching still works on this page.
+        }
+
+        function applyTheme() {
+          const mode = preference ?? (system.matches ? "dark" : "light");
+          document.documentElement.dataset.colorMode = mode;
+          themeColor.content = mode === "dark" ? "#0f172a" : "#f8fafc";
+        }
+
+        applyTheme();
+        system.addEventListener("change", applyTheme);
+        document.addEventListener("DOMContentLoaded", () => {
+          document.querySelector(".theme-toggle").addEventListener("click", () => {
+            preference = document.documentElement.dataset.colorMode === "dark" ? "light" : "dark";
+            applyTheme();
+            try {
+              localStorage.setItem("theme", preference);
+            } catch {
+              // Keep the in-memory preference when persistence is unavailable.
+            }
+          });
+        });
+      })();
     </script>
   </head>
   <body>
@@ -69,10 +96,16 @@ const year = new Date().getFullYear();
           <a href="/tags/">Tags</a>
           <a href="/search/">Search</a>
           <a href="/about/">About</a>
-          <button class="theme-toggle" type="button" aria-label="Toggle color mode" title="Toggle color mode">
-            <span aria-hidden="true"></span>
-          </button>
         </div>
+        <button class="theme-toggle" type="button" aria-label="Toggle color mode" title="Toggle color mode">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path class="theme-moon" d="M21 12.8A9 9 0 0 1 11.2 3 9 9 0 1 0 21 12.8Z" />
+            <g class="theme-sun">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5" />
+            </g>
+          </svg>
+        </button>
       </nav>
     </header>
     <main id="main">
@@ -88,14 +121,5 @@ const year = new Date().getFullYear();
         </nav>
       </div>
     </footer>
-    <script>
-      const button = document.querySelector<HTMLButtonElement>(".theme-toggle");
-      button?.addEventListener("click", () => {
-        const current = document.documentElement.dataset.colorMode === "dark" ? "dark" : "light";
-        const next = current === "dark" ? "light" : "dark";
-        document.documentElement.dataset.colorMode = next;
-        localStorage.setItem("theme", next);
-      });
-    </script>
   </body>
 </html>

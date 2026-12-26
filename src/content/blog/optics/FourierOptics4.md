@@ -2,7 +2,7 @@
 title: Fourier Optics Note-4
 date: 2026-07-17 14:00:00
 categories:
-- Notes
+- Optics
 tags:
 - Optics
 featured: false

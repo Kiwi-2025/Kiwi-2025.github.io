@@ -2,7 +2,7 @@
 title: RCWA
 date: 2026-12-08 23:46:05
 categories:
-- Notes
+- Optics
 tags:
 - Optics
 featured: true

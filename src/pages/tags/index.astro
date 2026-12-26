@@ -7,14 +7,13 @@ const tags = getTags(await getAllPosts());
 
 <BaseLayout title="Tags" description="按标签浏览 Kiwi's Blog 的技术笔记与文章。">
   <section class="shell page-title">
-    <p class="eyebrow">Tags</p>
     <h1>Tags</h1>
   </section>
   <section class="shell term-grid" aria-label="All tags">
     {tags.map((tag) => (
       <a href={`/tags/${routePart(tag.name)}/`}>
         <span>#{tag.name}</span>
-        <small>{tag.count} notes</small>
+        <small>{tag.count} {tag.count === 1 ? "note" : "notes"}</small>
       </a>
     ))}
   </section>
