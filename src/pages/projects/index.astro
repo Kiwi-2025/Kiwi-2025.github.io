@@ -1,0 +1,31 @@
+---
+import BaseLayout from "@/layouts/BaseLayout.astro";
+import ProjectList from "@/components/ProjectList.astro";
+import { getAllProjects } from "@/lib/blog";
+import { site } from "@/site.config";
+
+const projects = await getAllProjects();
+---
+
+<BaseLayout
+  title="Projects"
+  description="Kiwi 在 GitHub 上维护的小项目：光学基准、桌面工具、插件与游戏模组。"
+>
+  <section class="shell page-title">
+    <p class="eyebrow">Things I build</p>
+    <h1>Projects</h1>
+    <p class="page-lead">
+      一些自己动手做的小项目，源码都在
+      <a href={site.github} rel="me">GitHub</a>
+      上。和笔记一样，这里每篇都是 Markdown 写的项目说明，点开就是完整的长文。
+    </p>
+  </section>
+
+  <section class="shell listing" aria-labelledby="all-projects">
+    <div class="section-head">
+      <h2 id="all-projects">All Projects</h2>
+      <p>{projects.length} projects</p>
+    </div>
+    <ProjectList posts={projects} />
+  </section>
+</BaseLayout>

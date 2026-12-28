@@ -1,8 +1,6 @@
 ---
 title:  Fourier Optics Note-1
 date: 2026-07-01 23:46:05
-categories:
-- Optics
 tags:
 - Optics
 featured: true

@@ -1,8 +1,6 @@
 ---
 title: Optical Grating
 date: 2026-11-01 10:30:00
-categories:
-- Optics
 tags:
 - Optics
 featured: false

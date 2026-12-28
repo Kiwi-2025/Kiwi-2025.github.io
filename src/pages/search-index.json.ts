@@ -1,17 +1,16 @@
 import type { APIRoute } from "astro";
-import { formatDate, getAllPosts, slugFromId } from "@/lib/blog";
+import { entryUrl, formatDate, getAllEntries } from "@/lib/blog";
 
 export const GET: APIRoute = async () => {
-  const posts = await getAllPosts();
+  const entries = await getAllEntries();
 
   return new Response(JSON.stringify({
-    posts: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.description ?? "",
-      categories: post.data.categories,
-      tags: post.data.tags,
-      dateLabel: formatDate(post.data.date),
-      href: `/blog/${slugFromId(post.id)}/`
+    posts: entries.map((entry) => ({
+      title: entry.data.title,
+      description: entry.data.description ?? "",
+      tags: entry.data.tags,
+      dateLabel: formatDate(entry.data.date),
+      href: entryUrl(entry)
     }))
   }), {
     headers: {

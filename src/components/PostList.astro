@@ -1,8 +1,8 @@
 ---
-import { formatDate, slugFromId, type BlogPost } from "@/lib/blog";
+import { entryUrl, formatDate, type ContentPost } from "@/lib/blog";
 
 interface Props {
-  posts: BlogPost[];
+  posts: ContentPost[];
   class?: string;
 }
 
@@ -12,7 +12,7 @@ const { posts, class: className = "" } = Astro.props;
 <div class:list={["post-list", className]}>
   {posts.map((post) => (
     <article class="post-item">
-      <a href={`/blog/${slugFromId(post.id)}/`}>
+      <a href={entryUrl(post)}>
         <span>{formatDate(post.data.date)}</span>
         <strong>{post.data.title}</strong>
         {post.data.description && <p>{post.data.description}</p>}

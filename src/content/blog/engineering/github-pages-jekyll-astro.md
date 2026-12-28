@@ -2,12 +2,11 @@
 title: GitHub Pages 部署 Astro 时遇到 Jekyll 构建失败
 date: 2026-07-17 12:00:00
 description: 记录一次 GitHub Pages 部署 Astro 站点时出现的 Jekyll 构建失败，以及对应的排查和修复过程。
-categories:
-  - 工程笔记
 tags:
   - GitHub Pages
   - Astro
   - 项目记录
+  - 工程笔记
 draft: false
 ---
 

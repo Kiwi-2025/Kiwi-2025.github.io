@@ -2,10 +2,9 @@
 title: Hello World
 date: 2026-07-09 22:54:00
 description: 發自我的手機
-categories:
-  - 随笔
 tags:
   - 项目记录
+  - 随笔
 draft: false
 ---
 

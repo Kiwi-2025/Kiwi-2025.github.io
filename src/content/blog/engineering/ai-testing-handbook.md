@@ -2,13 +2,12 @@
 title: Managing Test Files in the Age of AI
 date: 2026-12-26 16:02:00
 description: How to classify AI-generated tests, decide which checks to run, and keep the test suite small without losing coverage of important failures.
-categories:
-  - 工程笔记
 tags:
   - 编程
   - 软件测试
   - 项目管理
   - 科学计算
+  - 工程笔记
 draft: false
 ---
 

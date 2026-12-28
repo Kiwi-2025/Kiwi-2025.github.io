@@ -2,10 +2,9 @@
 title: Super Typhoon  Bavi
 date: 2026-07-10 15:36:00
 description: My story with Typhoon
-categories:
+tags:
   - 随笔
   - 生活
-tags: []
 featured: false
 draft: false
 ---

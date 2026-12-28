@@ -2,7 +2,6 @@
 title: Milestone
 date: 2025-01-30 23:46:00
 description: 记录 Kiwi's Blog 的建站历程、写作工具与阅读体验更新。
-categories: []
 tags: []
 milestones:
   - date: 2025-01-30

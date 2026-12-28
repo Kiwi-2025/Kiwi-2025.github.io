@@ -1,10 +1,9 @@
 ---
 title:  Robotics Notes
 date: 2025-05-11 10:00:00
-categories:
-- 机器人学
 tags:
 - 杂碎知识
+- 机器人学
 description: John J.Craig's "Introduction to Robotics" Notes
 ---
 

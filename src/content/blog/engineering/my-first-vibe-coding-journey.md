@@ -3,11 +3,10 @@ title: My 1st Vibe Coding Journey
 date: 2026-07-29 10:51:00
 description: 'Vibe Coding and Reflections'
 updatedDate: 2026-07-29 10:51:00
-categories:
-  - 工程笔记
-  - 随笔
 tags:
   - 编程
+  - 工程笔记
+  - 随笔
 featured: false
 series: ''
 milestones: []

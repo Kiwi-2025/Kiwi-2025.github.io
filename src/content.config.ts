@@ -1,16 +1,19 @@
 import { defineCollection, z } from "astro:content";
 import { glob } from "astro/loaders";
 
+const sharedFields = {
+  title: z.string(),
+  date: z.coerce.date(),
+  description: z.string().optional(),
+  updatedDate: z.coerce.date().optional(),
+  tags: z.array(z.string()).default([]),
+  featured: z.boolean().default(false),
+  draft: z.boolean().default(false)
+};
+
 const blogSchema = z.object({
-    title: z.string(),
-    date: z.coerce.date(),
-    categories: z.array(z.string()).default([]),
-    tags: z.array(z.string()).default([]),
-    description: z.string().optional(),
-    updatedDate: z.coerce.date().optional(),
+    ...sharedFields,
     series: z.string().optional(),
-    featured: z.boolean().default(false),
-    draft: z.boolean().default(false),
     milestones: z.array(z.object({
       date: z.coerce.date(),
       text: z.string()
@@ -35,9 +38,30 @@ const blogSchema = z.object({
     }
   });
 
+// Project notes reuse the blog writing model (plain Markdown plus frontmatter)
+// but live in their own collection so they can carry a repository link and stay
+// out of the chronological blog stream.
+const projectSchema = z.object({
+    ...sharedFields,
+    repo: z.string().url().optional()
+  }).superRefine((data, context) => {
+    if (data.updatedDate && data.updatedDate < data.date) {
+      context.addIssue({
+        code: z.ZodIssueCode.custom,
+        path: ["updatedDate"],
+        message: "updatedDate cannot be earlier than date"
+      });
+    }
+  });
+
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
   schema: blogSchema
 });
 
-export const collections = { blog };
+const projects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/projects" }),
+  schema: projectSchema
+});
+
+export const collections = { blog, projects };

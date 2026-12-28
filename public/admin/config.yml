@@ -33,38 +33,13 @@ collections:
         widget: datetime
         format: "YYYY-MM-DD HH:mm:ss"
         required: false
-      - name: categories
-        label: Categories
-        widget: select
-        multiple: true
-        options:
-          - Optics
-          - 生活
-          - 机器人学
-          - 软件开发
-          - 工程笔记
-          - 数学
-          - 读书笔记
-          - 随笔
-        required: false
       - name: tags
         label: Tags
-        widget: select
-        multiple: true
-        options:
-          - Optics
-          - history
-          - 杂碎知识
-          - Robotics
-          - Astro
-          - Markdown
-          - GitHub Pages
-          - 编程
-          - 公式
-          - 实验
-          - 项目记录
-          - 读书
+        widget: list
         required: false
+        summary: "{{fields.tag}}"
+        hint: Free-form. Chinese tags are fine — the site generates matching static paths.
+        field: { name: tag, label: Tag, widget: string }
       - name: featured
         label: Featured
         widget: boolean
@@ -88,6 +63,59 @@ collections:
           - name: text
             label: Text
             widget: string
+      - name: draft
+        label: Draft
+        widget: boolean
+        default: false
+        required: false
+      - name: body
+        label: Body
+        widget: markdown
+        hint: Start body headings at H2; the page layout supplies the H1 title.
+
+  - name: projects
+    label: Project
+    label_singular: Project note
+    folder: src/content/projects
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    hint: Project notes are written and rendered exactly like blog posts, and appear under /projects/.
+    fields:
+      - name: title
+        label: Title
+        widget: string
+      - name: date
+        label: Date
+        widget: datetime
+        format: "YYYY-MM-DD HH:mm:ss"
+      - name: description
+        label: Description
+        widget: text
+        required: false
+        hint: Optional. Defaults to "Too Lazy to leave a description" when left empty.
+      - name: updatedDate
+        label: Updated Date
+        widget: datetime
+        format: "YYYY-MM-DD HH:mm:ss"
+        required: false
+      - name: tags
+        label: Tags
+        widget: list
+        required: false
+        summary: "{{fields.tag}}"
+        field: { name: tag, label: Tag, widget: string }
+      - name: repo
+        label: Repository URL
+        widget: string
+        required: false
+        hint: The GitHub repository this note describes. Shown as a link on the project page.
+      - name: featured
+        label: Featured
+        widget: boolean
+        default: false
+        required: false
       - name: draft
         label: Draft
         widget: boolean

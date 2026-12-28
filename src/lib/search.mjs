@@ -31,7 +31,6 @@ export function prepareSearchPosts(posts) {
     searchText: normalizeSearchText([
       post.title,
       post.description,
-      ...(Array.isArray(post.categories) ? post.categories : []),
       ...(Array.isArray(post.tags) ? post.tags : [])
     ].filter(Boolean).join(" "))
   }));

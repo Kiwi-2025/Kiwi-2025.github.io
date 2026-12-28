@@ -1,8 +1,8 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
-import { getAllPosts, getTags, routePart } from "@/lib/blog";
+import { getAllEntries, getTags, routePart } from "@/lib/blog";
 
-const tags = getTags(await getAllPosts());
+const tags = getTags(await getAllEntries());
 ---
 
 <BaseLayout title="Tags" description="按标签浏览 Kiwi's Blog 的技术笔记与文章。">

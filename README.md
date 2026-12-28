@@ -1,6 +1,6 @@
 # Kiwi's Blog
 
-Astro 静态个人博客，采用 AstroPaper-inspired 的 Mingalaba 主题外观，并针对中文内容做了字体、行高、分类/标签路径和公式排版适配。使用 Markdown 写作，支持数学公式、图片、分类和标签。默认部署目标是 GitHub 用户主页仓库：`https://Kiwi-2025.github.io/`。
+Astro 静态个人博客，采用 AstroPaper-inspired 的 Mingalaba 主题外观，并针对中文内容做了字体、行高、标签路径和公式排版适配。使用 Markdown 写作，支持数学公式、图片和标签。默认部署目标是 GitHub 用户主页仓库：`https://Kiwi-2025.github.io/`。
 
 ## 本地开发与预览
 
@@ -28,20 +28,31 @@ npm run preview
 
 ## 写文章
 
-- 文章放在 `src/content/blog/`。
+- 文章放在 `src/content/blog/`，项目介绍放在 `src/content/projects/`，两者写法完全一样，都是 Markdown + frontmatter。
 - frontmatter 必填字段：`title`、`date`；`description` 为可选，留空时使用默认描述。
-- 可选字段：`updatedDate`、`categories`、`tags`、`series`、`featured`、`draft`、`milestones`。
+- 可选字段：`updatedDate`、`tags`、`series`（仅博客）、`repo`（仅项目）、`featured`、`draft`、`milestones`（仅博客）。
 - 正文标题从 `##` 开始，页面布局会根据 `title` 自动生成唯一的一级标题。
 - 图片放在 `public/images/`，Markdown 中使用 `/images/example.png`。
 - Markdown 图片必须填写有意义的替代文本，例如 `![实验装置](/images/setup.jpg)`；构建时 JPG/PNG 会生成并使用 WebP。
 - `updatedDate` 不得早于 `date`。
 - `milestones` 按日期从早到晚保存，首页和 Milestone 文章会自动按从新到旧展示。
 - 行内公式使用 `$...$`，块级公式使用 `$$...$$`。
-- 中文分类和标签可以直接写中文，站点会生成对应静态路径。
+- 中文标签可以直接写中文，站点会生成对应静态路径。
+- 项目笔记里的 `repo` 写 GitHub 仓库地址，页面顶部会多一个跳转链接；留空就不显示。
+
+### 路由
+
+| 内容 | 列表页 | 详情页 |
+| --- | --- | --- |
+| 博客文章 | `/blog/` | `/blog/<文件名>/` |
+| 项目笔记 | `/projects/` | `/projects/<文件名>/` |
+| 标签 | `/tags/` | `/tags/<标签>/`（跨博客和项目） |
+
+文件名的最后一段就是 URL slug，所以把文件挪进子目录不会改变链接。
 
 ## 手机写作后台
 
-部署后可以在手机浏览器打开 `https://Kiwi-2025.github.io/admin/` 使用 Sveltia CMS 写作。后台是静态页面，配置在 `public/admin/config.yml`，文章会保存到 `src/content/blog/`，图片会上传到 `public/images/`，正文中以 `/images/example.png` 形式引用。
+部署后可以在手机浏览器打开 `https://Kiwi-2025.github.io/admin/` 使用 Sveltia CMS 写作。后台是静态页面，配置在 `public/admin/config.yml`，文章会保存到 `src/content/blog/`（`Project` 集合保存到 `src/content/projects/`），图片会上传到 `public/images/`，正文中以 `/images/example.png` 形式引用。
 
 首次登录建议使用 GitHub fine-grained personal access token：
 

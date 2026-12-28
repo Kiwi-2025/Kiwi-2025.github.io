@@ -2,13 +2,12 @@
 title: 为 Astro 静态博客设计可扩展的客户端搜索
 date: 2026-07-17 18:32:49
 description: 将 Astro 搜索页从全量 DOM 筛选迁移到懒加载元数据索引，并通过测试分层控制构建与部署时间。
-categories:
-  - 工程笔记
 tags:
   - Astro
   - Search
   - 性能优化
   - 项目记录
+  - 工程笔记
 draft: false
 ---
 
@@ -52,10 +51,9 @@ Markdown frontmatter
   "posts": [{
     "title": "Fourier Optics Note-4",
     "description": "Thin-lens phase...",
-    "categories": ["Notes"],
     "tags": ["Optics"],
     "dateLabel": "2026/07/17",
-    "href": "/blog/fourieroptics4/"
+    "href": "/blog/FourierOptics4/"
   }]
 }
 ```

@@ -14,19 +14,16 @@ const posts = prepareSearchPosts([
   {
     title: "Fourier Optics Note-1",
     description: "Based on Goodman’s book",
-    categories: ["Notes"],
     tags: ["Optics"]
   },
   {
     title: "Super Typhoon  Bavi",
     description: "My story with Typhoon",
-    categories: ["随笔"],
     tags: ["生活"]
   },
   {
     title: "机器人学札记",
     description: "机械臂运动学",
-    categories: ["工程笔记"],
     tags: ["Robotics"]
   }
 ]);
@@ -38,7 +35,7 @@ test("normalization handles Unicode, punctuation, and repeated whitespace", () =
 });
 
 test("filtering matches across metadata fields and empty input returns nothing", () => {
-  // 命中的字段各不相同（标题/描述/分类/标签/大小写/部分词），不用关心具体几篇；
+  // 命中的字段各不相同（标题/描述/标签/大小写/部分词），不用关心具体几篇；
   // 关键是每个查询都恰好命中同一篇，且互不串扰。
   for (const query of ["Fourier Note", "Goodman's", "typhoon", "机器人学", "optic", "Goodman", "Typhoon Bavi"]) {
     assert.equal(filterSearchPosts(posts, query).length, 1, query);

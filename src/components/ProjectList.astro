@@ -1,0 +1,28 @@
+---
+import { entryUrl, formatDate, type ProjectPost } from "@/lib/blog";
+
+interface Props {
+  posts: ProjectPost[];
+  class?: string;
+}
+
+const { posts, class: className = "" } = Astro.props;
+---
+
+<div class:list={["post-list", className]}>
+  {posts.map((project) => (
+    <article class="post-item project-item">
+      <a href={entryUrl(project)}>
+        <span>{formatDate(project.data.date)}</span>
+        <strong>{project.data.title}</strong>
+        {project.data.description && <p>{project.data.description}</p>}
+      </a>
+      {project.data.repo && (
+        <a class="project-repo" href={project.data.repo} rel="noopener noreferrer" target="_blank">
+          {new URL(project.data.repo).pathname.replace(/^\//, "")}
+          <span class="visually-hidden">（在 GitHub 上打开）</span>
+        </a>
+      )}
+    </article>
+  ))}
+</div>

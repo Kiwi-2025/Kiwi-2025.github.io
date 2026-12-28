@@ -1,11 +1,10 @@
 ---
 title:  Statistic Signal Processing Note-1
 date: 2026-08-07 09:46:05
-categories:
-- 数学
 tags:
 - Statistic
 - Mathematics
+- 数学
 featured: true
 description: Based on Steven M. Kay's Fundamentals of Statistical Signal Processing, Volume I
 ---

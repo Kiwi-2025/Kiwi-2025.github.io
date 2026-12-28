@@ -1,0 +1,24 @@
+---
+import BlogPostLayout from "@/layouts/BlogPostLayout.astro";
+import { getAllProjects, getPostNavigation, getRelatedPosts, slugFromId } from "@/lib/blog";
+
+export async function getStaticPaths() {
+  const projects = await getAllProjects();
+  return projects.map((project) => {
+    const navigation = getPostNavigation(projects, project);
+    return {
+      params: { slug: slugFromId(project.id) },
+      props: {
+        post: project,
+        newer: navigation.newer,
+        older: navigation.older,
+        relatedPosts: getRelatedPosts(projects, project)
+      }
+    };
+  });
+}
+
+const { post, newer, older, relatedPosts } = Astro.props;
+---
+
+<BlogPostLayout post={post} newer={newer} older={older} relatedPosts={relatedPosts} />

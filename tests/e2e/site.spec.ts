@@ -21,7 +21,7 @@ test("navigation and native controls follow the selected theme @responsive", asy
 test("internal navigation links resolve", async ({ page }) => {
   const links = new Set<string>();
 
-  for (const hub of ["/", "/blog/", "/categories/", "/tags/"]) {
+  for (const hub of ["/", "/blog/", "/projects/", "/tags/"]) {
     await page.goto(hub);
     for (const href of await page.locator('a[href^="/"]').evaluateAll((anchors) =>
       anchors.map((anchor) => (anchor as HTMLAnchorElement).href)

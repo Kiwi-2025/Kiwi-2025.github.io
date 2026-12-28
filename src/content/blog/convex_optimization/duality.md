@@ -1,11 +1,10 @@
 ---
 title:  Duality in Convex Optimization
 date: 2026-10-29 16:45:05
-categories:
-- 数学
 tags:
 - Convex Optimization
 - Mathematics
+- 数学
 featured: false
 description: Based on Tsinghua University Convex Optimization Course
 ---

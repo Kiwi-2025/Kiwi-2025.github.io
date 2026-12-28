@@ -1,11 +1,10 @@
 ---
 title:  Statistic Signal Processing Note-2
 date: 2026-08-07 11:46:05
-categories:
-- 数学
 tags:
 - Statistic
 - Mathematics
+- 数学
 featured: true
 description: Cramer-Rao Lower Bound (CRLB)
 ---

@@ -4,8 +4,10 @@ import { extname, join, relative } from "node:path";
 import matter from "gray-matter";
 
 const root = process.cwd();
-const contentDir = join(root, "src", "content", "blog");
-const seenSlugs = new Map();
+// Blog posts and project notes share one writing model, so both directories get
+// the same validation. Slug uniqueness is per directory because each collection
+// serves its own URL prefix (/blog/ vs /projects/).
+const contentDirs = ["src/content/blog", "src/content/projects"];
 const errors = [];
 
 async function listMarkdown(dir) {
@@ -22,9 +24,7 @@ async function listMarkdown(dir) {
   return files;
 }
 
-const paths = await listMarkdown(contentDir);
-
-for (const path of paths) {
+async function validateFile(contentDir, path, seenSlugs) {
   const relPath = relative(contentDir, path).replace(/\\/g, "/");
   const source = await readFile(path, "utf8");
   const { data, content } = matter(source);
@@ -44,6 +44,14 @@ for (const path of paths) {
   const updatedAt = data.updatedDate ? new Date(data.updatedDate) : undefined;
   if (publishedAt && updatedAt && updatedAt < publishedAt) {
     errors.push(`${relPath}: updatedDate cannot be earlier than date`);
+  }
+
+  if (data.repo !== undefined) {
+    try {
+      new URL(data.repo);
+    } catch {
+      errors.push(`${relPath}: repo must be an absolute URL`);
+    }
   }
 
   if (data.milestones) {
@@ -82,9 +90,22 @@ for (const path of paths) {
   }
 }
 
+let total = 0;
+for (const contentDir of contentDirs) {
+  const absoluteDir = join(root, contentDir);
+  if (!existsSync(absoluteDir)) continue;
+
+  const seenSlugs = new Map();
+  const paths = await listMarkdown(absoluteDir);
+  total += paths.length;
+  for (const path of paths) {
+    await validateFile(absoluteDir, path, seenSlugs);
+  }
+}
+
 if (errors.length) {
   console.error(`Content validation failed:\n- ${errors.join("\n- ")}`);
   process.exit(1);
 }
 
-console.log(`Validated ${seenSlugs.size} post(s).`);
+console.log(`Validated ${total} post(s).`);

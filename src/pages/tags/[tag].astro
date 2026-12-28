@@ -1,13 +1,13 @@
 ---
 import BaseLayout from "@/layouts/BaseLayout.astro";
 import PostList from "@/components/PostList.astro";
-import { getAllPosts, getTags, routeLabel } from "@/lib/blog";
+import { getAllEntries, getTags, routeLabel } from "@/lib/blog";
 
 export async function getStaticPaths() {
-  const posts = await getAllPosts();
-  return getTags(posts).map((tag) => ({
+  const entries = await getAllEntries();
+  return getTags(entries).map((tag) => ({
     params: { tag: tag.name },
-    props: { tag: tag.name, posts: posts.filter((post) => post.data.tags.includes(tag.name)) }
+    props: { tag: tag.name, posts: entries.filter((entry) => entry.data.tags.includes(tag.name)) }
   }));
 }
 

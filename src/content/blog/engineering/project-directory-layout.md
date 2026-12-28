@@ -2,11 +2,10 @@
 title: Organizing Project Directories in the Age of AI
 date: 2026-12-26 15:00:00
 description: A guide to naming files, defining modules, and organizing code and configuration in scientific computing projects, mixed-language repositories, websites, and extensions.
-categories:
-  - 工程笔记
 tags:
   - 编程
   - 项目管理
+  - 工程笔记
 draft: false
 ---
 

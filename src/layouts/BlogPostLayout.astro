@@ -4,27 +4,28 @@ import { render } from "astro:content";
 import BaseLayout from "./BaseLayout.astro";
 import MilestoneTimeline from "@/components/MilestoneTimeline.astro";
 import PostList from "@/components/PostList.astro";
-import { formatDate, readingMinutes, routePart, slugFromId, type BlogPost } from "@/lib/blog";
+import { entryUrl, formatDate, readingMinutes, routePart, type ContentPost } from "@/lib/blog";
 import { site } from "@/site.config";
 
 interface Props {
-  post: BlogPost;
-  newer?: BlogPost;
-  older?: BlogPost;
-  relatedPosts?: BlogPost[];
+  post: ContentPost;
+  newer?: ContentPost;
+  older?: ContentPost;
+  relatedPosts?: ContentPost[];
 }
 
 const { post, newer, older, relatedPosts = [] } = Astro.props;
-const visibleTags = post.data.tags.filter((tag) => !post.data.categories.includes(tag));
 const { Content, headings } = await render(post);
 const tocHeadings = headings.filter(({ depth }) => depth >= 2 && depth <= 3);
 const description = post.data.description?.trim() ? post.data.description : "Too Lazy to leave a description";
 const minutes = readingMinutes(post.body ?? "");
 const baseUrl = Astro.site ?? Astro.url.origin;
-const articleUrl = new URL(`/blog/${slugFromId(post.id)}/`, baseUrl).href;
+const articleUrl = new URL(entryUrl(post), baseUrl).href;
+const milestones = "milestones" in post.data ? post.data.milestones : undefined;
+const repo = "repo" in post.data ? post.data.repo : undefined;
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "BlogPosting",
+  "@type": repo ? "SoftwareSourceCode" : "BlogPosting",
   headline: post.data.title,
   description,
   datePublished: post.data.date.toISOString(),
@@ -35,7 +36,7 @@ const jsonLd = {
     url: site.github
   },
   mainEntityOfPage: articleUrl,
-  keywords: [...post.data.categories, ...visibleTags].join(", ")
+  keywords: post.data.tags.join(", ")
 };
 ---
 
@@ -86,11 +87,13 @@ const jsonLd = {
             Updated <time datetime={post.data.updatedDate.toISOString()}>{formatDate(post.data.updatedDate)}</time>
           </p>
         )}
-        <div class="term-row" aria-label="Categories and tags">
-          {post.data.categories.map((category) => (
-            <a href={`/categories/${routePart(category)}/`}>{category}</a>
-          ))}
-          {visibleTags.map((tag) => (
+        <div class="term-row" aria-label={repo ? "Repository and tags" : "Tags"}>
+          {repo && (
+            <a class="term-row__repo" href={repo} rel="noopener noreferrer" target="_blank">
+              GitHub
+            </a>
+          )}
+          {post.data.tags.map((tag) => (
             <a href={`/tags/${routePart(tag)}/`}>#{tag}</a>
           ))}
         </div>
@@ -117,23 +120,23 @@ const jsonLd = {
         <Content />
       </div>
 
-      {post.data.milestones && post.data.milestones.length > 0 && (
+      {milestones && milestones.length > 0 && (
         <section class="milestone-listing article-milestones" aria-labelledby="article-milestones">
           <h2 id="article-milestones">Milestones</h2>
-          <MilestoneTimeline items={post.data.milestones} />
+          <MilestoneTimeline items={milestones} />
         </section>
       )}
 
       {(newer || older) && (
         <nav class="post-navigation" aria-label="Adjacent posts">
           {newer && (
-            <a class="post-navigation__link post-navigation__link--newer" rel="next" href={`/blog/${slugFromId(newer.id)}/`}>
+            <a class="post-navigation__link post-navigation__link--newer" rel="next" href={entryUrl(newer)}>
               <small>Newer</small>
               <span>{newer.data.title}</span>
             </a>
           )}
           {older && (
-            <a class="post-navigation__link post-navigation__link--older" rel="prev" href={`/blog/${slugFromId(older.id)}/`}>
+            <a class="post-navigation__link post-navigation__link--older" rel="prev" href={entryUrl(older)}>
               <small>Older</small>
               <span>{older.data.title}</span>
             </a>

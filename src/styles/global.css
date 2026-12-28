@@ -290,7 +290,7 @@ html:not([data-color-mode="dark"]) .theme-sun,
   border-bottom: 1px solid color-mix(in srgb, var(--astro-paper-border), transparent 28%);
 }
 
-.post-item a {
+.post-item > a:not(.project-repo) {
   border-radius: 6px;
   display: grid;
   gap: 0.28rem;
@@ -300,7 +300,7 @@ html:not([data-color-mode="dark"]) .theme-sun,
   text-decoration: none;
 }
 
-.post-item a:hover {
+.post-item > a:not(.project-repo):hover {
   background: color-mix(in srgb, var(--astro-paper-accent-soft), transparent 62%);
 }
 
@@ -330,6 +330,58 @@ html:not([data-color-mode="dark"]) .theme-sun,
 
 .featured-list .post-item p {
   grid-column: 1;
+}
+
+/* Project cards carry a repository link next to the title card, so the card
+   itself is the first child and the repo link occupies the title column below. */
+.project-item {
+  display: grid;
+  grid-template-columns: minmax(7.5rem, 0.35fr) 1fr;
+}
+
+.project-item > a:not(.project-repo) {
+  grid-column: 1 / -1;
+}
+
+.project-repo {
+  align-self: start;
+  color: var(--astro-paper-accent);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  grid-column: 2;
+  margin: -0.45rem 0 0.9rem;
+  overflow-wrap: anywhere;
+  padding: 0.25rem 0;
+  text-decoration: none;
+}
+
+.project-repo:hover {
+  color: var(--astro-paper-accent-strong);
+}
+
+.term-row__repo {
+  background: var(--astro-paper-accent-soft);
+  border-color: color-mix(in srgb, var(--astro-paper-accent), var(--astro-paper-border) 45%);
+  color: var(--astro-paper-accent-strong);
+  font-weight: 700;
+}
+
+.page-lead {
+  color: var(--astro-paper-muted);
+  margin: 0.85rem 0 0;
+  max-width: 67ch;
+}
+
+.visually-hidden {
+  border: 0;
+  clip-path: inset(50%);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  white-space: nowrap;
+  width: 1px;
 }
 
 .milestone-timeline {
@@ -769,11 +821,19 @@ html:not([data-color-mode="dark"]) .theme-sun,
     max-width: 100%;
   }
 
-  .post-item a {
+  .post-item > a:not(.project-repo) {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .post-item p {
+    grid-column: 1;
+  }
+
+  .project-item {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-repo {
     grid-column: 1;
   }
 

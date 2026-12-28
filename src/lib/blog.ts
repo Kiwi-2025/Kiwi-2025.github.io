@@ -1,6 +1,15 @@
 import { getCollection } from "astro:content";
 
 export type BlogPost = Awaited<ReturnType<typeof getAllPosts>>[number];
+export type ProjectPost = Awaited<ReturnType<typeof getAllProjects>>[number];
+export type ContentPost = BlogPost | ProjectPost;
+
+// Anything with tags and a date, so navigation and related-post helpers work
+// on blog posts, project notes, or a mixture of both.
+export type TaggedEntry = {
+  id: string;
+  data: { tags: string[]; date: Date };
+};
 
 // post.id is the path relative to the collection base (e.g. "optics/FourierOptics1").
 // Only the final segment becomes the URL slug so that moving a file into a
@@ -8,6 +17,16 @@ export type BlogPost = Awaited<ReturnType<typeof getAllPosts>>[number];
 export function slugFromId(id: string) {
   const noExt = id.replace(/\.md$/i, "").replace(/\/index$/i, "");
   return noExt.split("/").pop()!;
+}
+
+// Collection names match the URL segment for that collection ("blog" -> /blog/,
+// "projects" -> /projects/), so mixed listings can link each entry correctly.
+export function routeRoot(entry: { collection: string }) {
+  return `/${entry.collection}`;
+}
+
+export function entryUrl(entry: { collection: string; id: string }) {
+  return `${routeRoot(entry)}/${slugFromId(entry.id)}/`;
 }
 
 export function routePart(value: string) {
@@ -33,7 +52,7 @@ export function formatDate(date: Date) {
 
 export function readingMinutes(body: string) {
   const latinWords = body.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g)?.length ?? 0;
-  const cjkCharacters = body.match(/[\u3400-\u9fff]/g)?.length ?? 0;
+  const cjkCharacters = body.match(/[㐀-鿿]/g)?.length ?? 0;
   return Math.max(1, Math.ceil(latinWords / 220 + cjkCharacters / 400));
 }
 
@@ -42,38 +61,43 @@ export async function getAllPosts() {
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export function getCategories(posts: BlogPost[]) {
-  return countTerms(posts.flatMap((post) => post.data.categories));
+export async function getAllProjects() {
+  const projects = await getCollection("projects", ({ data }) => !data.draft);
+  return projects.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export function getTags(posts: BlogPost[]) {
-  return countTerms(posts.flatMap((post) => post.data.tags));
+// Blog posts and project notes together, newest first. Used by the tag pages,
+// the search index and the RSS feed, which cover the whole site.
+export async function getAllEntries() {
+  const [posts, projects] = await Promise.all([getAllPosts(), getAllProjects()]);
+  return [...posts, ...projects].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
-export function getPostNavigation(posts: BlogPost[], post: BlogPost) {
-  const index = posts.findIndex((candidate) => candidate.id === post.id);
+export function getTags(entries: TaggedEntry[]) {
+  return countTerms(entries.flatMap((entry) => entry.data.tags));
+}
+
+export function getPostNavigation<T extends { id: string }>(entries: T[], entry: T) {
+  const index = entries.findIndex((candidate) => candidate.id === entry.id);
   return {
-    newer: index > 0 ? posts[index - 1] : undefined,
-    older: index >= 0 && index < posts.length - 1 ? posts[index + 1] : undefined
+    newer: index > 0 ? entries[index - 1] : undefined,
+    older: index >= 0 && index < entries.length - 1 ? entries[index + 1] : undefined
   };
 }
 
-export function getRelatedPosts(posts: BlogPost[], post: BlogPost, limit = 3) {
-  const categories = new Set(post.data.categories);
-  const tags = new Set(post.data.tags);
+export function getRelatedPosts<T extends TaggedEntry>(entries: T[], entry: T, limit = 3) {
+  const tags = new Set(entry.data.tags);
 
-  return posts
-    .filter((candidate) => candidate.id !== post.id)
+  return entries
+    .filter((candidate) => candidate.id !== entry.id)
     .map((candidate) => ({
-      post: candidate,
-      score:
-        candidate.data.categories.filter((category) => categories.has(category)).length * 2 +
-        candidate.data.tags.filter((tag) => tags.has(tag)).length
+      entry: candidate,
+      score: candidate.data.tags.filter((tag) => tags.has(tag)).length
     }))
     .filter(({ score }) => score > 0)
-    .sort((a, b) => b.score - a.score || b.post.data.date.valueOf() - a.post.data.date.valueOf())
+    .sort((a, b) => b.score - a.score || b.entry.data.date.valueOf() - a.entry.data.date.valueOf())
     .slice(0, limit)
-    .map(({ post: relatedPost }) => relatedPost);
+    .map(({ entry: relatedEntry }) => relatedEntry);
 }
 
 function countTerms(terms: string[]) {
